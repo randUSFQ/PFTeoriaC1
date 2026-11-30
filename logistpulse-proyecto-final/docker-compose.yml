@@ -8,7 +8,7 @@ name: logistpulse-final
 
 include:
   - path: ./base/lab/docker-compose.yml
-  # - path: ./base/lakehouse/docker-compose.yml  # Deshabilitado: MinIO con acceso limitado
+  - path: ./base/lakehouse/docker-compose.yml  # Jupyter en 8888 sin MinIO
 
 services:
   agent:

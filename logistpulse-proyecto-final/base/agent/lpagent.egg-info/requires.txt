@@ -1,0 +1,9 @@
+
+[dev]
+pytest>=8
+
+[llm]
+anthropic>=0.40
+
+[pg]
+psycopg2-binary>=2.9
