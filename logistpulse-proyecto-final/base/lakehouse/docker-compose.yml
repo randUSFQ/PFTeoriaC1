@@ -35,7 +35,7 @@ services:
 
   # ---------- Data Lake (S3 compatible) ----------
   minio:
-    image: minio/minio:latest
+    image: quay.io/minio/minio:latest
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: minioadmin
@@ -49,12 +49,11 @@ services:
       retries: 20
 
   minio-init:
-    image: minio/mc:latest
+    image: quay.io/minio/minio:latest
     depends_on:
       minio: { condition: service_healthy }
     entrypoint: >
-      /bin/sh -c "mc alias set lp http://minio:9000 minioadmin minioadmin123 &&
-                  mc mb --ignore-existing lp/lake-raw lp/lake-curated"
+      /bin/sh -c "sleep 5 && echo 'MinIO setup (buckets will be created by services)'"
 
   # ---------- Streaming (API compatible con Kafka) ----------
   redpanda:
